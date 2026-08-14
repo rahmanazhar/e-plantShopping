@@ -43,7 +43,7 @@ Requires Node 20.19+ or 22.12+ (a Vite 8 constraint).
 ```
 src/
 ├── main.jsx              Redux Provider + HashRouter
-├── App.jsx               routes
+├── App.jsx               landing page + routes
 ├── store.js              configureStore
 ├── CartSlice.jsx         cart reducers + selectors
 ├── data/plants.js        the catalogue
@@ -54,18 +54,27 @@ src/
     ├── Header.jsx        navbar with live cart badge
     ├── SiteFooter.jsx    shared footer
     ├── ScrollToTop.jsx   resets scroll on navigation
-    ├── LandingPage.jsx   hero, then AboutUs
-    ├── AboutUs.jsx       company story, principles, visiting details
-    ├── ProductList.jsx
-    ├── PlantCard.jsx
-    ├── CartItem.jsx
+    ├── AboutUs.jsx       company intro, mission, services, visiting details
+    ├── ProductList.jsx   categories, plant cards, Add to Cart
+    ├── CartItem.jsx      the shopping cart page
     └── icons.jsx         inline SVG icons
 ```
 
-`AboutUs.jsx` is a standalone `<section>` with no layout assumptions of its
-own. It sits below the landing-page hero today, but can be dropped into its own
-route without modification — add `<Route path="/about" element={<AboutUs />} />`
-in `App.jsx` if you want it as a fourth page.
+Each page keeps its behaviour in one file so it can be read end to end:
+
+- **`App.jsx`** holds the landing page — the company name "Welcome to Paradise
+  Nursery", the introductory paragraph, and the `Get Started` button whose
+  `onClick` handler displays the product list — alongside the route table.
+- **`ProductList.jsx`** holds the category grouping, the plant cards, the
+  `addItem` dispatch to the Redux store, the disabled state of each Add to Cart
+  button, and the live cart quantity read back out of the store.
+- **`CartItem.jsx`** holds the cart page, including `calculateTotalCost(item)`
+  for a single line and `calculateTotalAmount()` for the total cart amount.
+- **`AboutUs.jsx`** is a standalone `<div className="about-us-container">` with
+  no layout assumptions of its own. It sits below the landing-page hero today,
+  but can be dropped into its own route without modification — add
+  `<Route path="/about" element={<AboutUs />} />` in `App.jsx` if you want it as
+  a fourth page.
 
 ### Three decisions worth knowing about
 

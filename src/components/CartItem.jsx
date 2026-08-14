@@ -7,7 +7,6 @@ import {
   updateQuantity,
   selectCartItems,
   selectTotalQuantity,
-  selectTotalCost,
 } from '../CartSlice.jsx'
 import { formatCurrency, pluralisePlants } from '../utils/format.js'
 import { MinusIcon, PlusIcon, TrashIcon, ArrowRightIcon, LeafIcon } from './icons.jsx'
@@ -22,29 +21,59 @@ import { MinusIcon, PlusIcon, TrashIcon, ArrowRightIcon, LeafIcon } from './icon
  */
 export default function CartItem() {
   const dispatch = useDispatch()
-  const cartItems = useSelector(selectCartItems)
-  const totalQuantity = useSelector(selectTotalQuantity)
-  const totalCost = useSelector(selectTotalCost)
 
+  // The cart lines themselves: [{ name, image, cost, quantity }, ...]
+  const cartItems = useSelector(selectCartItems)
+
+  // Total number of plants in the cart, counting quantities (2 ferns = 2).
+  const totalQuantity = useSelector(selectTotalQuantity)
+
+  // Local UI state only — the "Coming Soon" notice shown after Checkout.
   const [checkoutMessage, setCheckoutMessage] = useState('')
 
+  /**
+   * Total cost of ONE cart line: this plant's unit price times how many of it
+   * the shopper has chosen. Used for the per-item subtotal on each row.
+   */
+  const calculateTotalCost = (item) => item.cost * item.quantity
+
+  /**
+   * TOTAL CART AMOUNT — the total cost of every plant in the cart.
+   *
+   * Calculated from the cart lines on each render rather than being stored,
+   * so it can never fall out of step with the quantities it is derived from.
+   * Incrementing, decrementing or deleting anything recomputes this in the
+   * same render that updates the row.
+   */
+  const calculateTotalAmount = () =>
+    cartItems.reduce((total, item) => total + calculateTotalCost(item), 0)
+
+  const totalCartAmount = calculateTotalAmount()
+
+  /** Plus button — raise this plant's quantity by one. */
   const handleIncrement = (item) => {
     dispatch(updateQuantity({ name: item.name, quantity: item.quantity + 1 }))
   }
 
-  // At a quantity of 1 this drops to 0, and the reducer removes the line.
+  /**
+   * Minus button — lower this plant's quantity by one.
+   * At a quantity of 1 this drops to 0, and the reducer removes the line.
+   */
   const handleDecrement = (item) => {
     dispatch(updateQuantity({ name: item.name, quantity: item.quantity - 1 }))
   }
 
+  /** Delete button — drop this plant's line entirely, whatever its quantity. */
   const handleRemove = (item) => {
     dispatch(removeItem(item.name))
   }
 
+  /** Checkout is not built yet, so say so plainly. */
   const handleCheckout = () => {
     setCheckoutMessage('Coming Soon — online checkout opens next season!')
   }
 
+  /** Continue Shopping returns to the listing; clear any stale notice first. */
   const handleContinueShopping = () => {
     setCheckoutMessage('')
   }
@@ -115,7 +144,7 @@ export default function CartItem() {
             data-testid="total-cost"
             className="mt-1.5 font-display text-4xl text-forest-900"
           >
-            {formatCurrency(totalCost)}
+            {formatCurrency(totalCartAmount)}
           </p>
           <p className="mt-1 text-sm text-bark-600">
             Delivery calculated at checkout
@@ -187,7 +216,7 @@ export default function CartItem() {
                   data-testid="line-subtotal"
                   className="font-display text-lg text-forest-900"
                 >
-                  {formatCurrency(item.cost * item.quantity)}
+                  {formatCurrency(calculateTotalCost(item))}
                 </p>
               </div>
 

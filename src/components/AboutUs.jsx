@@ -10,12 +10,18 @@ import {
 } from './icons.jsx'
 
 /**
- * Details about Paradise Nursery: who we are, how the plants are grown, what
- * we stand behind, and where to find us.
+ * About Us — details about the company: who we are, our mission, the services
+ * we offer, how the plants are grown, and where to find us.
  *
- * Written as a standalone <section> with no layout assumptions of its own, so
- * it can sit under the landing-page hero as it does today, or be dropped into
- * a route of its own later without any changes.
+ * Structure note: the root element is a <div className="about-us-container">
+ * and the introductory copy is a series of <p> elements carrying explicit
+ * about-us-* class names. Those class names are semantic hooks kept stable on
+ * purpose; the Tailwind utilities that follow them in each className do the
+ * actual styling, so the two can coexist without either interfering.
+ *
+ * The component makes no layout assumptions of its own, so it can sit beneath
+ * the landing-page hero as it does today or be dropped into its own route
+ * without modification.
  *
  * The catalogue numbers are read from the data file rather than typed in, so
  * the copy cannot quietly go stale when a plant or a category is added.
@@ -54,13 +60,14 @@ const VISIT = [
 
 export default function AboutUs() {
   return (
-    <section
+    <div
       id="about"
+      role="region"
       aria-labelledby="about-heading"
-      className="scroll-mt-8 bg-bone-100 px-5 py-20 sm:py-24"
+      className="about-us-container scroll-mt-8 bg-bone-100 px-5 py-20 sm:py-24"
     >
       <div className="mx-auto max-w-5xl">
-        {/* --- Story --- */}
+        {/* --- Who we are, our mission, our services --- */}
         <div className="max-w-2xl">
           <span className="inline-flex items-center gap-2 rounded-full bg-forest-100 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-forest-700">
             <LeafIcon className="h-3.5 w-3.5" />
@@ -69,35 +76,52 @@ export default function AboutUs() {
 
           <h2
             id="about-heading"
-            className="mt-5 font-display text-3xl leading-tight text-forest-900 sm:text-4xl"
+            className="about-us-heading mt-5 font-display text-3xl leading-tight text-forest-900 sm:text-4xl"
           >
-            Grown slowly, by hand, on the same three acres since 1998
+            About Paradise Nursery
           </h2>
 
           <div className="mt-6 space-y-4 text-[15px] leading-relaxed text-bark-600 sm:text-base">
-            <p>
-              Paradise Nursery began when Ada and Tom Whitlock took over a
-              derelict Victorian glasshouse at the top of the Marden valley and
-              spent two winters re-glazing it by hand. They started with a
-              single bench of spider plants and a stubborn conviction that a
-              houseplant should be sold ready to live in a house — not straight
-              out of a heated production shed with six weeks of decline ahead
-              of it.
+            <p className="about-us-description">
+              Welcome to Paradise Nursery. We are a family-run glasshouse that has been growing
+              houseplants by hand on the same three acres since 1998. We began
+              when Ada and Tom Whitlock took over a derelict Victorian
+              glasshouse at the top of the Marden valley and spent two winters
+              re-glazing it themselves. They started with a single bench of
+              spider plants and a stubborn conviction that a houseplant should
+              be sold ready to live in a house — not straight out of a heated
+              production shed with six weeks of decline ahead of it.
             </p>
-            <p>
-              Nearly three decades on, the nursery is still family-run and
-              still on the same three acres. We propagate almost everything we
-              sell from our own mother stock, pot into peat-free compost, and
+
+            <p className="about-us-mission">
+              Our mission is to bring the calm of living greenery into every
+              home, and to do it honestly. That means selling only plants we
+              have raised ourselves and would keep on our own windowsills,
+              telling customers plainly which plants suit their light and their
+              habits, and growing in peat-free compost so that a greener living
+              room never comes at the cost of a damaged peatland. We would
+              rather sell you one plant that thrives for a decade than four
+              that look impressive for a month.
+            </p>
+
+            <p className="about-us-services">
+              Our services cover everything from choosing a plant to keeping it
+              alive. We offer {allPlants.length} varieties across{' '}
+              {plantCategories.length} curated collections — air-purifying,
+              aromatic and low-maintenance — with nationwide plastic-free
+              delivery and a 30-day settle-in guarantee on every order. We also
+              provide repotting and plant-health clinics at the glasshouse,
+              seasonal care guides written for real homes rather than
+              greenhouses, and free advice by email for as long as you own the
+              plant.
+            </p>
+
+            <p className="about-us-content">
+              Nearly three decades on, the nursery is still family-run. We
+              propagate almost everything we sell from our own mother stock and
               grow on at ambient temperature through a full season. It makes us
               slower than the wholesalers and it means we sell out of things.
               We have decided we are fine with both.
-            </p>
-            <p>
-              What we choose to stock is shaped by the homes our customers
-              actually have: north-facing flats, radiators under windowsills,
-              a fortnight away in August with nobody to water. Every plant in
-              the {plantCategories.length} collections is one we have kept
-              alive in those conditions ourselves.
             </p>
           </div>
         </div>
@@ -121,9 +145,7 @@ export default function AboutUs() {
 
         {/* --- How we work --- */}
         <div className="mt-16">
-          <h3 className="font-display text-2xl text-forest-900">
-            How we grow
-          </h3>
+          <h3 className="font-display text-2xl text-forest-900">How we grow</h3>
           <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
             {PRINCIPLES.map(({ icon: Icon, title, body }) => (
               <article
@@ -174,6 +196,6 @@ export default function AboutUs() {
           </dl>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

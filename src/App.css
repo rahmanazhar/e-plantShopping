@@ -1,0 +1,74 @@
+/*
+ * App.css — styles for the Paradise Nursery landing page.
+ *
+ * This file owns the landing page's background image. The photograph is
+ * referenced with a relative url(), which Vite resolves at build time: it
+ * fingerprints the file and rewrites the URL with the deployed base path
+ * (/e-plantShopping/), so the background works both on the dev server and on
+ * GitHub Pages. A hard-coded "/src/assets/..." path would 404 once the site is
+ * served from a subdirectory.
+ *
+ * Layout and typography are handled by Tailwind utilities in App.jsx; what
+ * lives here is the background treatment, which is easier to read as plain CSS.
+ */
+
+/* ---------------------------------------------------------------------- *
+ * Landing page background image
+ * ---------------------------------------------------------------------- */
+
+.landing-page {
+  background-color: #f7f4ec;
+}
+
+.landing-hero {
+  /* The background image for the Paradise Nursery landing page. */
+  background-image: url('./assets/monstera.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  /* Painted underneath the photograph, so the hero is never a white flash
+     while the image is still downloading. */
+  background-color: #08201a;
+}
+
+/*
+ * A translucent scrim laid over the photograph. Without it the white heading
+ * and body copy sit directly on a busy, mid-tone leaf image and fall below a
+ * readable contrast ratio; with it the text stays legible while the leaves
+ * remain visible around the edges.
+ */
+.landing-hero-overlay {
+  background-image: linear-gradient(
+    to bottom right,
+    rgba(8, 32, 26, 0.92) 0%,
+    rgba(15, 50, 41, 0.8) 50%,
+    rgba(8, 32, 26, 0.92) 100%
+  );
+}
+
+/* ---------------------------------------------------------------------- *
+ * Landing page content
+ * ---------------------------------------------------------------------- */
+
+.company-name {
+  color: #fdfcf8;
+  text-wrap: balance;
+}
+
+.company-tagline {
+  color: #c9e8d8;
+}
+
+.company-description {
+  color: rgba(236, 231, 218, 0.9);
+}
+
+/* The primary call to action through to the product listing. */
+.get-started-button {
+  cursor: pointer;
+}
+
+.get-started-button:disabled {
+  cursor: not-allowed;
+}

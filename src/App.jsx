@@ -8,7 +8,7 @@ import ProductList from './components/ProductList.jsx'
 import CartItem from './components/CartItem.jsx'
 import { ArrowRightIcon, ChevronDownIcon, LeafIcon } from './components/icons.jsx'
 import { allPlants, plantCategories } from './data/plants.js'
-import heroImage from './assets/monstera.jpg'
+import './App.css'
 
 /**
  * The landing page: a full-bleed hero carrying the background photograph, the
@@ -46,16 +46,11 @@ function LandingPage() {
 
   return (
     <div className="landing-page bg-bone-100">
-      <section
-        className="landing-hero relative flex min-h-screen flex-col items-center justify-center bg-forest-950 bg-cover bg-center px-5 py-16"
-        style={{ backgroundImage: `url(${heroImage})` }}
-      >
+      {/* The background image itself is set on .landing-hero in App.css. */}
+      <section className="landing-hero relative flex min-h-screen flex-col items-center justify-center px-5 py-16">
         {/* Layered scrim: keeps the text readable over a busy photo while
-            letting the leaves stay visible at the edges. */}
-        <div
-          className="absolute inset-0 bg-linear-to-br from-forest-950/92 via-forest-900/80 to-forest-950/92"
-          aria-hidden="true"
-        />
+            letting the leaves stay visible at the edges. See App.css. */}
+        <div className="landing-hero-overlay absolute inset-0" aria-hidden="true" />
 
         <div className="landing-content animate-rise relative z-10 w-full max-w-2xl text-center">
           <span className="mb-7 inline-flex items-center gap-2 rounded-full border border-forest-400/30 bg-forest-900/50 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-forest-200 backdrop-blur-sm">

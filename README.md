@@ -44,6 +44,8 @@ Requires Node 20.19+ or 22.12+ (a Vite 8 constraint).
 src/
 ├── main.jsx              Redux Provider + HashRouter
 ├── App.jsx               landing page + routes
+├── App.css               landing page background image and hero styles
+├── index.css             Tailwind import + design tokens
 ├── store.js              configureStore
 ├── CartSlice.jsx         cart reducers + selectors
 ├── data/plants.js        the catalogue
@@ -65,6 +67,10 @@ Each page keeps its behaviour in one file so it can be read end to end:
 - **`App.jsx`** holds the landing page — the company name "Welcome to Paradise
   Nursery", the introductory paragraph, and the `Get Started` button whose
   `onClick` handler displays the product list — alongside the route table.
+- **`App.css`** implements the landing page's background image on
+  `.landing-hero`, plus the translucent scrim that keeps the heading readable
+  over the photograph. The image is referenced with a relative `url()`, which
+  Vite fingerprints and rewrites with the deployed base path at build time.
 - **`ProductList.jsx`** holds the category grouping, the plant cards, the
   `addItem` dispatch to the Redux store, the disabled state of each Add to Cart
   button, and the live cart quantity read back out of the store.

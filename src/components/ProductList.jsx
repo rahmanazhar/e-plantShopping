@@ -49,9 +49,7 @@ function PlantCard({ plant }) {
    * updates all of them.
    */
   const handleAddToCart = () => {
-    dispatch(
-      addItem({ name: plant.name, image: plant.image, cost: plant.cost }),
-    )
+    dispatch(addItem({ name: plant.name, image: plant.image, cost: plant.cost }))
   }
 
   return (

@@ -15,7 +15,6 @@ Licensed under the [Pixabay Content License](https://pixabay.com/service/license
 | `spider-plant.jpg` | https://cdn.pixabay.com/photo/2018/07/11/06/47/chlorophytum-3530413_1280.jpg             |
 | `peace-lily.jpg`   | https://cdn.pixabay.com/photo/2019/06/12/14/14/peace-lily-4269365_1280.jpg               |
 | `aloe-vera.jpg`    | https://cdn.pixabay.com/photo/2018/04/02/07/42/leaf-3283175_1280.jpg                     |
-| `boston-fern.jpg`  | https://cdn.pixabay.com/photo/2020/04/30/19/52/boston-fern-5114416_1280.jpg              |
 | `rosemary.jpg`     | https://cdn.pixabay.com/photo/2019/10/11/07/12/rosemary-4541241_1280.jpg                 |
 
 ## Wikimedia Commons
@@ -25,6 +24,7 @@ the file). Follow each link for the specific licence and author.
 
 | File                    | Commons file                                                                     |
 | ----------------------- | -------------------------------------------------------------------------------- |
+| `boston-fern.jpg`       | [Nephrolepis exaltata Bostoniensis 0zz](https://commons.wikimedia.org/wiki/File:Nephrolepis_exaltata_Bostoniensis_0zz.jpg) |
 | `english-ivy.jpg`       | [Hedera helix Leaves 3008px](https://commons.wikimedia.org/wiki/File:Hedera_helix_Leaves_3008px.jpg) |
 | `lavender.jpg`          | [Lavandula angustifolia OB10](https://commons.wikimedia.org/wiki/File:Lavandula_angustifolia_OB10.jpg) |
 | `jasmine.jpg`           | [Jasminum sambac (3)](https://commons.wikimedia.org/wiki/File:Jasminum_sambac_(3).JPG) |

@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/*
+ * Tailwind v4 is configured in CSS rather than a tailwind.config.js file.
+ * Every token declared in @theme becomes a utility, so --color-forest-700
+ * can be used as bg-forest-700, text-forest-700, border-forest-700, and so on.
+ *
+ * The palette is a deep botanical green against warm bone, with a terracotta
+ * accent standing in for a clay plant pot. Fonts stay on the system stack so
+ * the deployed page has no external network dependency to fail.
+ */
+@theme {
+  --color-forest-950: #08201a;
+  --color-forest-900: #0f3229;
+  --color-forest-800: #14462f;
+  --color-forest-700: #1b5e3f;
+  --color-forest-600: #2d7a55;
+  --color-forest-500: #43976c;
+  --color-forest-400: #6fb894;
+  --color-forest-300: #a2d6bb;
+  --color-forest-200: #c9e8d8;
+  --color-forest-100: #e4f3ec;
+
+  --color-bone-50: #fdfcf8;
+  --color-bone-100: #f7f4ec;
+  --color-bone-200: #ece7da;
+  --color-bone-300: #dcd4c2;
+
+  --color-clay-600: #a94f2c;
+  --color-clay-500: #c1653f;
+  --color-clay-400: #d4855f;
+
+  --color-bark-800: #33291f;
+  --color-bark-600: #5c4c3c;
+
+  --font-display: ui-serif, Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bone-100);
+  color: var(--color-bark-800);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* A visible focus ring everywhere, for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-clay-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Respect users who have asked the OS to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

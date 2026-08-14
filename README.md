@@ -1,0 +1,88 @@
+# Paradise Nursery 🪴
+
+A three-page React shopping front end for a fictional houseplant nursery.
+Browse 18 plants across 3 collections, add them to a cart, adjust quantities,
+and see totals update live.
+
+**Live site:** https://rahmanazhar.github.io/ParadiseNurseryReact/
+
+---
+
+## Pages
+
+| Route       | Component         | What it does                                                                       |
+| ----------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `/`         | `LandingPage.jsx` | Background photograph, company name, company paragraph, **Get Started** button      |
+| `/products` | `ProductList.jsx` | 18 plants in 3 categories, each with thumbnail, name, price and **Add to Cart**     |
+| `/cart`     | `CartItem.jsx`    | Cart contents, quantity steppers, delete, totals, **Continue Shopping**, **Checkout** |
+
+The header (`Header.jsx`) appears on `/products` and `/cart`, with links to all
+three pages and a cart icon whose badge shows the live item count.
+
+## Running it
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/ParadiseNurseryReact/
+npm run build    # production build into dist/
+npm run preview  # serve the production build locally
+npm run deploy   # build and publish dist/ to the gh-pages branch
+```
+
+Requires Node 20.19+ or 22.12+ (a Vite 8 constraint).
+
+## How it is put together
+
+```
+src/
+├── main.jsx              Redux Provider + HashRouter
+├── App.jsx               routes
+├── store.js              configureStore
+├── CartSlice.jsx         cart reducers + selectors
+├── data/plants.js        the catalogue
+├── utils/format.js       currency formatting
+├── assets/               18 plant photographs
+└── components/
+    ├── ShopLayout.jsx    header + footer shell for the shop pages
+    ├── Header.jsx        navbar with live cart badge
+    ├── ScrollToTop.jsx   resets scroll on navigation
+    ├── LandingPage.jsx
+    ├── ProductList.jsx
+    ├── PlantCard.jsx
+    ├── CartItem.jsx
+    └── icons.jsx         inline SVG icons
+```
+
+### Three decisions worth knowing about
+
+**The cart stores only what cannot be recomputed.** State is a single array of
+`{ name, image, cost, quantity }`. The header badge, the plant count, the cart
+total and each line subtotal are all derived at render time via selectors in
+`CartSlice.jsx`. Because there is no second copy of any total, the badge and
+the cart page cannot fall out of sync.
+
+**The Add to Cart disabled state is derived, not stored.** `PlantCard` reads
+`selectIsInCart(plant.name)` from the store instead of keeping a local `added`
+flag. With a local flag, deleting a plant from the cart would leave its button
+permanently disabled and the plant could never be re-added — deriving it means
+the button re-enables the moment the line is removed.
+
+**Routing uses `HashRouter`.** GitHub Pages is a static host with no rewrite
+rules, so `BrowserRouter` would 404 on a hard refresh at `/cart`. Keeping the
+route in the URL fragment means deep links and refreshes always resolve.
+
+### Decrementing to zero removes the line
+
+Pressing **−** at a quantity of 1 removes the plant rather than clamping at 1.
+The trade-off: it is possible to lose a line with one extra click, but the
+minus button behaves the way people expect it to, and the explicit delete
+button remains the fast path for dropping a large quantity at once.
+
+## Stack
+
+React 19 · Redux Toolkit 2 · React Router 7 · Tailwind CSS 4 · Vite 8
+
+## Images
+
+Photographs are committed to the repository rather than hotlinked — see
+[ATTRIBUTIONS.md](ATTRIBUTIONS.md) for sources and licences.

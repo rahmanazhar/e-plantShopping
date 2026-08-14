@@ -45,13 +45,20 @@ src/
 └── components/
     ├── ShopLayout.jsx    header + footer shell for the shop pages
     ├── Header.jsx        navbar with live cart badge
+    ├── SiteFooter.jsx    shared footer
     ├── ScrollToTop.jsx   resets scroll on navigation
-    ├── LandingPage.jsx
+    ├── LandingPage.jsx   hero, then AboutUs
+    ├── AboutUs.jsx       company story, principles, visiting details
     ├── ProductList.jsx
     ├── PlantCard.jsx
     ├── CartItem.jsx
     └── icons.jsx         inline SVG icons
 ```
+
+`AboutUs.jsx` is a standalone `<section>` with no layout assumptions of its
+own. It sits below the landing-page hero today, but can be dropped into its own
+route without modification — add `<Route path="/about" element={<AboutUs />} />`
+in `App.jsx` if you want it as a fourth page.
 
 ### Three decisions worth knowing about
 
@@ -70,6 +77,12 @@ the button re-enables the moment the line is removed.
 **Routing uses `HashRouter`.** GitHub Pages is a static host with no rewrite
 rules, so `BrowserRouter` would 404 on a hard refresh at `/cart`. Keeping the
 route in the URL fragment means deep links and refreshes always resolve.
+
+One consequence worth knowing: because the fragment *is* the route, ordinary
+in-page anchors are unsafe. `<a href="#about">` would rewrite the hash to
+`#about`, the router would fail to match a route by that name and redirect
+home. The landing page's "Read our story" button therefore scrolls with
+`scrollIntoView` rather than an anchor.
 
 ### Decrementing to zero removes the line
 

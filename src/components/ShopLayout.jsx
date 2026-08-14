@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import Header from './Header.jsx'
+import SiteFooter from './SiteFooter.jsx'
 
 /**
  * Wraps the two shop pages (products and cart) so the header is declared once
@@ -13,12 +14,7 @@ export default function ShopLayout() {
       <main className="flex-1">
         <Outlet />
       </main>
-      <footer className="border-t border-bone-300 bg-bone-50 py-6 text-center text-sm text-bark-600">
-        <p>
-          Paradise Nursery — grown with care since 1998. This is a student
-          project; no plants will actually be shipped.
-        </p>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

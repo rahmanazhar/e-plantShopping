@@ -1,20 +1,27 @@
-# Paradise Nursery 🪴
+# e-plantShopping
 
-A three-page React shopping front end for a fictional houseplant nursery.
-Browse 18 plants across 3 collections, add them to a cart, adjust quantities,
-and see totals update live.
+**Project name:** `e-plantShopping`
+**Repository:** https://github.com/rahmanazhar/e-plantShopping
+**Live site:** https://rahmanazhar.github.io/e-plantShopping/
 
-**Live site:** https://rahmanazhar.github.io/ParadiseNurseryReact/
+`e-plantShopping` is a React shopping-cart front end built for the final
+project of the *Developing Front-End Apps with React* course. The storefront it
+implements belongs to a fictional houseplant nursery called **Paradise
+Nursery** — that is the company name displayed inside the application, while
+`e-plantShopping` is the name of this project and repository.
+
+Browse 18 houseplants across 3 categories, add them to a cart, adjust
+quantities, and watch the totals update live.
 
 ---
 
 ## Pages
 
-| Route       | Component         | What it does                                                                       |
-| ----------- | ----------------- | ---------------------------------------------------------------------------------- |
-| `/`         | `LandingPage.jsx` | Background photograph, company name, company paragraph, **Get Started** button      |
-| `/products` | `ProductList.jsx` | 18 plants in 3 categories, each with thumbnail, name, price and **Add to Cart**     |
-| `/cart`     | `CartItem.jsx`    | Cart contents, quantity steppers, delete, totals, **Continue Shopping**, **Checkout** |
+| Route       | Component         | What it does                                                                          |
+| ----------- | ----------------- | ------------------------------------------------------------------------------------- |
+| `/`         | `LandingPage.jsx` | Background photograph, company name, company paragraph, **Get Started** button          |
+| `/products` | `ProductList.jsx` | 18 plants in 3 categories, each with thumbnail, name, price and **Add to Cart**         |
+| `/cart`     | `CartItem.jsx`    | Cart contents, quantity steppers, delete, totals, **Continue Shopping**, **Checkout**   |
 
 The header (`Header.jsx`) appears on `/products` and `/cart`, with links to all
 three pages and a cart icon whose badge shows the live item count.
@@ -23,7 +30,7 @@ three pages and a cart icon whose badge shows the live item count.
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173/ParadiseNurseryReact/
+npm run dev      # http://localhost:5173/e-plantShopping/
 npm run build    # production build into dist/
 npm run preview  # serve the production build locally
 npm run deploy   # build and publish dist/ to the gh-pages branch
@@ -90,6 +97,13 @@ Pressing **−** at a quantity of 1 removes the plant rather than clamping at 1.
 The trade-off: it is possible to lose a line with one extra click, but the
 minus button behaves the way people expect it to, and the explicit delete
 button remains the fast path for dropping a large quantity at once.
+
+### Deploying under a different repository name
+
+`vite.config.js` sets `base: '/e-plantShopping/'`. That string must match the
+repository name exactly. If the repository is ever renamed, update `base` and
+`homepage` in `package.json` in the same commit — otherwise every asset URL
+404s and the deployed page renders blank with no error in the console.
 
 ## Stack
 

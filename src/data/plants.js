@@ -3,7 +3,7 @@
  *
  * Images are imported rather than referenced by path so that Vite fingerprints
  * them and rewrites every URL with the deployed base path
- * (/ParadiseNurseryReact/). Hand-written string paths are the usual reason
+ * (/e-plantShopping/). Hand-written string paths are the usual reason
  * images vanish once a Vite app is served from a GitHub Pages subdirectory.
  */
 import snakePlant from '../assets/snake-plant.jpg'

@@ -1,9 +1,9 @@
 {
-  "name": "paradise-nursery",
+  "name": "e-plantshopping",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://rahmanazhar.github.io/ParadiseNurseryReact/",
+  "homepage": "https://rahmanazhar.github.io/e-plantShopping/",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
